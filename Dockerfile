@@ -1,15 +1,14 @@
-# Sử dụng Tomcat 9 chính thức (JDK 11)
-FROM tomcat:9.0-jdk11
+# Sử dụng Tomcat 9 với JDK 17
+FROM tomcat:9.0-jdk17
 
-# Xóa webapps mặc định (ROOT, docs, examples…)
+# Xóa các webapp mặc định (docs, examples,...)
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Copy file WAR của bạn vào Tomcat
-# Render sẽ build Ant trước khi tạo image, nên WAR phải có sẵn trong dist/
+# Copy file WAR đã build vào Tomcat và đổi thành ROOT.war
 COPY dist/ch06_ex2_survey.war /usr/local/tomcat/webapps/ROOT.war
 
-# Mở cổng 8080
+# Expose cổng 8080 (Render sẽ tự map cổng này)
 EXPOSE 8080
 
-# Start Tomcat
+# Chạy Tomcat
 CMD ["catalina.sh", "run"]
